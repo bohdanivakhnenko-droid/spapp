@@ -22,7 +22,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#000;color:var(--ink);font:16px/1.4 Onest,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.app{position:relative;max-width:430px;min-height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden;padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 120px)}
+.app{position:relative;max-width:430px;min-height:100dvh;margin:0 auto;background:var(--bg);overflow:hidden;padding:calc(env(safe-area-inset-top) + 14px) 24px calc(env(safe-area-inset-bottom) + 92px);display:flex;flex-direction:column}
 .mono{font-family:Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 </style>
 <style>/* Mona Sans Italic, вшит в файл: Black — крупное, ExtraBold — мелкие цифры */
@@ -86,7 +86,7 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 <style>
 @property --fa{syntax:'<length>';inherits:false;initial-value:350px}
 @property --fb{syntax:'<length>';inherits:false;initial-value:485px}
-#blob,#halo{position:absolute;left:0;top:0;width:100%;height:max(500px,100dvh);pointer-events:none;--fa:350px;--fb:485px;-webkit-mask-image:linear-gradient(#000 var(--fa),transparent var(--fb));mask-image:linear-gradient(#000 var(--fa),transparent var(--fb));transition:--fa .9s,--fb .9s}
+#blob,#halo{position:absolute;left:0;top:0;width:100%;height:max(500px,100dvh);pointer-events:none;--fa:max(350px,calc(100dvh - 380px));--fb:max(485px,calc(100dvh - 250px));-webkit-mask-image:linear-gradient(#000 var(--fa),transparent var(--fb));mask-image:linear-gradient(#000 var(--fa),transparent var(--fb));transition:--fa .9s,--fb .9s}
 .top{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-height:34px}
 .ex{all:unset;box-sizing:border-box;cursor:pointer;font-weight:600;font-size:18px;white-space:nowrap;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:21px;background:rgba(10,10,14,.78);border:1px solid rgba(255,255,255,.18)}
 .ex::after{content:'';border:4px solid transparent;border-top:5px solid #fff;margin-top:5px}
@@ -98,7 +98,7 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 .ex:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* раздел без теста: только форма на весь экран и одна кнопка */
 .fresh .goal,.fresh .week,.fresh .max{visibility:hidden;opacity:0}
-.fresh .hero{position:absolute;left:0;right:0;top:46vh;top:46dvh;margin:0;transform:translateY(-50%)}
+.fresh .hero{height:176px;position:absolute;left:0;right:0;top:46vh;top:46dvh;margin:0;transform:translateY(-50%)}
 .fresh #blob,.fresh #halo{--fa:2000px;--fb:2200px}
 .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:14px;font-size:12px;color:#FFC85A;background:rgba(26,13,2,.85);border:1px solid rgba(255,154,31,.55);opacity:0;transform:translateY(-4px);transition:opacity .4s,transform .4s;height:26px}
 .tag i{width:6px;height:6px;border-radius:50%;background:var(--set);animation:blink 1.4s infinite}
@@ -107,7 +107,8 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 .work.resting .tag{color:#C9A2FF;background:rgba(14,8,30,.85);border-color:rgba(148,85,255,.55)}
 .work.resting .tag i{background:#9455FF}
 .work.resting .day.cur .s i.ok.last{color:#B07CFF}
-.hero{position:relative;z-index:1;margin-top:8px;height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero{position:relative;z-index:1;flex:1 0 250px;display:flex;flex-direction:column;align-items:center}
+.core{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .lv{font-size:16px;font-weight:600;line-height:20px;text-shadow:0 0 10px rgba(10,10,11,.95),0 0 4px rgba(10,10,11,.9)}
 .max{font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:900;font-size:112px;line-height:1;margin-bottom:6px;padding-right:6px;text-shadow:0 0 28px rgba(10,10,11,.75)}
 .hero{transition:visibility .6s,opacity .6s,transform .6s,filter .6s;transform-origin:center}
@@ -122,7 +123,7 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 <canvas id="halo" aria-hidden="true"></canvas>
 <canvas id="blob" aria-hidden="true"></canvas>
 <style>
-.logo{pointer-events:none;position:absolute;left:24px;top:calc(env(safe-area-inset-top) + 33px);z-index:2;height:22px;width:auto;transition:opacity .4s}
+.logo{pointer-events:none;position:absolute;left:24px;top:calc(env(safe-area-inset-top) + 19px);z-index:2;height:22px;width:auto;transition:opacity .4s}
 .work .logo{opacity:0}
 </style>
 <svg class="logo" viewBox="0 0 340 84" role="img" aria-label="Spapp"><defs><linearGradient id="lg" x1="245" y1="62" x2="305" y2="179" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#14F0EA"/><stop offset="0.38" stop-color="#12A8F8"/><stop offset="0.68" stop-color="#5A6CFF"/><stop offset="1" stop-color="#BC55FF"/></linearGradient></defs><g transform="scale(0.71795) translate(-216 -62)" fill="url(#lg)"><path d="M272 62L316 62C327 62 334 68 334 75C334 81 330 86 323 89L243 126C240 127.3 237.5 127.8 235 127.8C228 127.8 223 122 223 115C223 96 245 62 272 62Z"/><path d="M278 179L234 179C223 179 216 173 216 166C216 160 220 155 227 152L307 115C310 113.7 312.5 113.2 315 113.2C322 113.2 327 119 327 126C327 145 305 179 278 179Z"/></g><path fill="#fff" d="M124.02 68.46Q116.95 68.46 112.01 66.22Q107.07 63.98 104.67 59.83Q102.28 55.69 102.58 49.99H115.81Q115.73 52.42 116.8 54.21Q117.86 56 119.87 56.95Q121.89 57.9 124.62 57.9Q127.36 57.9 129.3 57.17Q131.24 56.45 132.22 54.97Q133.21 53.49 133.21 51.28Q133.21 50.3 132.87 49.46Q132.53 48.62 131.65 47.98Q130.78 47.33 129.18 46.69Q127.59 46.04 125.08 45.43Q120.6 44.22 117.4 42.77Q114.21 41.33 112.16 39.47Q110.11 37.6 109.12 35.25Q108.13 32.89 108.13 29.93Q108.13 24 111.13 19.93Q114.14 15.87 119.3 13.74Q124.47 11.61 131.01 11.61Q137.24 11.61 141.69 13.82Q146.13 16.02 148.53 19.86Q150.92 23.7 150.69 28.71H137.01Q137.16 26.66 136.37 25.18Q135.57 23.7 133.9 22.86Q132.22 22.02 129.79 22.02Q127.66 22.02 126.07 22.67Q124.47 23.32 123.6 24.57Q122.72 25.82 122.72 27.65Q122.72 29.09 123.6 30.12Q124.47 31.14 126.22 31.87Q127.97 32.59 130.78 33.35Q135.64 34.49 138.91 35.89Q142.18 37.3 144.16 39.12Q146.13 40.95 146.97 43.23Q147.8 45.51 147.8 48.47Q147.8 54.7 144.95 59.19Q142.1 63.67 136.78 66.07Q131.46 68.46 124.02 68.46ZM146.74 80.39 157.84 26.66H170.3L169.62 32.06L170.07 32.13Q171.74 29.24 174.97 27.57Q178.2 25.9 182.16 25.9Q185.73 25.9 188.5 27.38Q191.28 28.86 193.06 31.64Q194.85 34.41 195.57 38.25Q196.29 42.09 195.76 46.8Q195.23 52.96 192.72 57.86Q190.21 62.76 185.99 65.61Q181.78 68.46 175.92 68.46Q173.19 68.46 170.72 67.47Q168.25 66.48 166.54 64.74Q164.83 62.99 164.14 60.63H163.69L159.58 80.39ZM172.96 58.12Q175.7 58.12 177.75 56.76Q179.8 55.39 181.09 52.92Q182.38 50.45 182.69 47.18Q183.14 43.68 182.42 41.25Q181.7 38.82 180.03 37.53Q178.36 36.24 175.85 36.24Q173.42 36.24 171.59 37.26Q169.77 38.29 168.67 40.15Q167.56 42.01 167.03 44.52L166.27 48.17Q165.66 50.98 166.27 53.26Q166.88 55.54 168.59 56.83Q170.3 58.12 172.96 58.12ZM212.86 68.46Q209.29 68.46 206.51 66.98Q203.74 65.5 201.95 62.68Q200.17 59.87 199.45 56.03Q198.72 52.2 199.26 47.56Q199.86 41.33 202.33 36.43Q204.8 31.52 209.06 28.71Q213.32 25.9 219.09 25.9Q221.9 25.9 224.34 26.85Q226.77 27.8 228.52 29.59Q230.26 31.37 230.95 33.65H231.4L233.46 26.66H245.69L237.18 67.7H224.72L225.48 62.3L224.94 62.23Q223.35 65.12 220.12 66.79Q216.89 68.46 212.86 68.46ZM219.24 58.12Q221.68 58.12 223.46 57.1Q225.25 56.07 226.39 54.17Q227.53 52.27 228.06 49.84L228.82 46.19Q229.43 43.38 228.82 41.1Q228.21 38.82 226.5 37.53Q224.79 36.24 222.13 36.24Q219.4 36.24 217.34 37.6Q215.29 38.97 214.04 41.44Q212.78 43.91 212.33 47.18Q211.95 50.6 212.67 53.07Q213.39 55.54 215.06 56.83Q216.74 58.12 219.24 58.12ZM241.97 80.39 253.06 26.66H265.53L264.84 32.06L265.3 32.13Q266.97 29.24 270.2 27.57Q273.43 25.9 277.38 25.9Q280.96 25.9 283.73 27.38Q286.5 28.86 288.29 31.64Q290.08 34.41 290.8 38.25Q291.52 42.09 290.99 46.8Q290.46 52.96 287.95 57.86Q285.44 62.76 281.22 65.61Q277 68.46 271.15 68.46Q268.42 68.46 265.95 67.47Q263.48 66.48 261.77 64.74Q260.06 62.99 259.37 60.63H258.92L254.81 80.39ZM268.19 58.12Q270.92 58.12 272.98 56.76Q275.03 55.39 276.32 52.92Q277.61 50.45 277.92 47.18Q278.37 43.68 277.65 41.25Q276.93 38.82 275.26 37.53Q273.58 36.24 271.08 36.24Q268.64 36.24 266.82 37.26Q265 38.29 263.89 40.15Q262.79 42.01 262.26 44.52L261.5 48.17Q260.89 50.98 261.5 53.26Q262.11 55.54 263.82 56.83Q265.53 58.12 268.19 58.12ZM289.54 80.39 300.64 26.66H313.1L312.42 32.06L312.88 32.13Q314.55 29.24 317.78 27.57Q321.01 25.9 324.96 25.9Q328.53 25.9 331.31 27.38Q334.08 28.86 335.87 31.64Q337.65 34.41 338.37 38.25Q339.1 42.09 338.56 46.8Q338.03 52.96 335.52 57.86Q333.02 62.76 328.8 65.61Q324.58 68.46 318.73 68.46Q315.99 68.46 313.52 67.47Q311.05 66.48 309.34 64.74Q307.63 62.99 306.95 60.63H306.49L302.39 80.39ZM315.76 58.12Q318.5 58.12 320.55 56.76Q322.6 55.39 323.9 52.92Q325.19 50.45 325.49 47.18Q325.95 43.68 325.23 41.25Q324.5 38.82 322.83 37.53Q321.16 36.24 318.65 36.24Q316.22 36.24 314.4 37.26Q312.57 38.29 311.47 40.15Q310.37 42.01 309.84 44.52L309.08 48.17Q308.47 50.98 309.08 53.26Q309.68 55.54 311.39 56.83Q313.1 58.12 315.76 58.12Z"/></svg>
@@ -132,13 +133,15 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
   <button class="stop" type="button" id="stopBtn">Закончить</button>
 </div>
 <div class="hero">
-  <span class="lv" id="lvCap">уровень</span>
-  <div class="max" id="max"></div>
+  <div class="core" id="core">
+    <span class="lv" id="lvCap">уровень</span>
+    <div class="max" id="max"></div>
+  </div>
   <button class="ex" type="button" id="exBtn" aria-haspopup="dialog"><span id="exName">Подтягивания</span><small class="mono" id="exW"></small></button>
 </div>
 
 <style>
-.goal{position:relative;z-index:1;margin:14px -8px 0;padding:16px 16px 14px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,var(--g-fill,.01))}
+.goal{position:relative;z-index:1;margin:12px -8px 0;padding:16px 16px 14px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,var(--g-fill,.01))}
 /* стекло из Figma (L1): кромка со светом под -45°, преломление рисует canvas #glass */
 #glass,#gblur,#gfrost{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;border-radius:inherit}
 #gfrost{background-color:rgba(255,255,255,calc(var(--g-frost,0)*.14))}
@@ -178,13 +181,26 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 </section>
 
 <style>
-.week{position:relative;z-index:1;margin-top:20px}
-.week h2{margin:0;font-size:20px;font-weight:600}
-.week .row{padding-bottom:10px}
-.week .row span{font-size:13px;color:var(--dim)}
-.day{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);transition:background .4s,padding .4s,border-radius .4s}
+.week{position:relative;z-index:1;margin:12px -8px 0}
+.today{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;height:56px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);cursor:pointer}
+.today:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.today .d{font-size:13px;font-weight:600;color:var(--dim)}
+.today .s{flex:1;font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:800;font-size:20px;white-space:nowrap}
+.today .s.txt{font-family:Onest,sans-serif;font-style:normal;font-weight:500;font-size:16px}
+.today .s i{font-style:inherit}
+.today .s i.ok{color:rgba(255,255,255,.3)}
+.today .more{font-size:13px;color:var(--dim);white-space:nowrap}
+.today .s i+i::before,.day:not(.test) .s i+i::before{content:'·';color:rgba(255,255,255,.45);margin:0 .14em}
+#weekSheet{visibility:hidden;transition:opacity .3s,visibility .3s}
+#weekSheet.open{visibility:visible}
+#weekSheet .panel{padding-inline:12px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px);max-height:92dvh;overflow-y:auto}
+.wkhead{margin:0 12px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wkhead h2{margin:0;font-size:22px;font-weight:600}
+.wkhead span{font-size:13px;color:var(--dim)}
+#weekSheet .cta{margin:14px 12px 0;width:calc(100% - 24px)}
+.day{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;min-height:58px;padding:0 15px;border:1px solid transparent;border-bottom-color:var(--line);transition:background .4s,padding .4s,border-radius .4s}
 .day .d{font-size:14px;color:var(--dim)}
-.day .s{font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:800;font-size:19px;letter-spacing:.24em;color:rgba(255,255,255,.75);white-space:nowrap}
+.day .s{font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:800;font-size:19px;color:rgba(255,255,255,.75);white-space:nowrap}
 .day .s i{font-style:inherit;transition:color .4s}
 .day .r{font-size:13px;color:rgba(255,255,255,.45)}
 .day.test .s{font-style:normal;font-family:Onest,sans-serif;font-weight:500;font-size:17px;letter-spacing:0}
@@ -196,14 +212,16 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 .work .day.cur .s i.ok.last{color:var(--set)}
 .work .day.cur .s i.now{color:#fff}
 .day.cur .d{color:#fff}
+.day.cur{background:rgba(255,255,255,.08);border-color:var(--act);border-radius:16px}
+.day.cur .s{color:#fff}
+.day.cur .s i.ok{color:rgba(255,255,255,.3)}
 </style>
 <section class="week">
-  <div class="row"><h2 id="wk">Неделя 2</h2><span class="mono" id="wkSub">3 тренировки + тест</span></div>
-  <div id="days"></div>
+  <button class="today" type="button" id="today" aria-haspopup="dialog"><span class="d" id="tdD"></span><span class="s" id="tdS"></span><span class="more">Вся неделя ›</span></button>
 </section>
 
 <style>
-.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;padding:0 24px calc(env(safe-area-inset-bottom) + 30px);z-index:3;background:linear-gradient(transparent,var(--bg) 40%)}
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;padding:0 24px calc(env(safe-area-inset-bottom) + 8px);z-index:3;background:linear-gradient(transparent,var(--bg) 40%)}
 .cta{all:unset;box-sizing:border-box;position:relative;overflow:hidden;width:100%;height:72px;border-radius:36px;background:#fff;color:#0B0B10;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px;cursor:pointer;transition:transform .15s;outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
 .cta:active{transform:scale(.98)}
 .cta:focus-visible{outline:2px solid #fff;outline-offset:5px}
@@ -231,7 +249,7 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 .now,.sets{position:absolute;left:0;right:0;z-index:2;pointer-events:none;display:flex;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s,transform .45s}
 .now{top:43vh;top:43dvh;transform:translateY(-50%) scale(.9);font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:900;font-size:clamp(104px,34vw,136px);line-height:1;letter-spacing:0;font-variant-numeric:normal;text-shadow:0 0 28px rgba(10,10,11,.9),0 0 8px rgba(10,10,11,.7)}
 .now.time{font-size:clamp(60px,19vw,76px);letter-spacing:-.04em}
-.sets{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 134px);z-index:4;gap:10px;transform:translateY(10px);font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:800;font-size:20px}
+.sets{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 112px);z-index:4;gap:10px;transform:translateY(10px);font-family:'Mona Sans',Onest,sans-serif;font-style:italic;font-weight:800;font-size:20px}
 .sets i{font-style:inherit;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid transparent;color:rgba(255,255,255,.3);transition:color .4s,border-color .4s}
 .resting .sets i.ok.last{color:#B07CFF}
 .sets i.now-set{color:#fff;border-color:rgba(255,255,255,.45)}
@@ -332,6 +350,10 @@ button,.goal,.opt{-webkit-user-select:none;user-select:none;touch-action:manipul
 .act.drop{height:48px;line-height:48px;font-weight:500;font-size:14px;color:#FF6B81}
 .act:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
+<div class="sheet" id="weekSheet" role="dialog" aria-modal="true" aria-labelledby="wk">
+  <div class="panel"><div class="grab"></div><div class="wkhead"><h2 id="wk">Неделя 2</h2><span class="mono" id="wkSub"></span></div><div id="days"></div>
+  <button type="button" class="cta" id="wkCta"><span class="t"><b id="wkT"></b><small class="mono" id="wkS"></small></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="wkIco"></svg></span></button></div>
+</div>
 <div class="sheet" id="stopSheet" role="dialog" aria-modal="true" aria-labelledby="stopT">
   <div class="panel"><div class="grab"></div><h3 id="stopT">Закончить тренировку?</h3><p class="mono" id="stopS"></p>
     <button type="button" class="act main" id="stopSave">Сохранить и выйти</button>
@@ -430,11 +452,13 @@ function render(){
   app.classList.toggle('work',st.mode==='work');app.classList.toggle('resting',st.resting);app.classList.toggle('testing',st.testing);app.classList.toggle('fresh',!!st.needTest);
   $('exName').textContent=st.name;$('exW').textContent=kg(st);
   $('wk').textContent=st.needTest?'Старт':'Неделя '+st.week;
-  $('wkSub').textContent=st.needTest?'по тесту соберём план':'3 тренировки + тест';
+  $('wkSub').textContent=st.needTest?'':`${st.reps} / ${GOAL} ${plural(GOAL)}`;
+  {const d=WEEK[st.day],el=$('tdS');$('tdD').textContent=d.d;el.classList.toggle('txt',!!d.test);
+   el.innerHTML=d.test?'Тест на максимум':d.s.map((n,k)=>`<i class="${k<st.set?'ok':''}">${Number(n)}</i>`).join('');}
   $('days').innerHTML=WEEK.map((w,i)=>{
     const cls=['day',w.test?'test':'',i===st.day?'cur':'',st.done.includes(i)?'done':''].join(' ');
     const s=w.test?'Тест на максимум':w.s.map((n,k)=>`<i class="${i===st.day?(k<st.set?(k===st.set-1?'ok last':'ok'):k===st.set&&st.mode==='work'?'now':''):''}">${n}</i>`).join('');
-    const r=st.done.includes(i)?'✓':w.test?(st.max!=null?'рекорд '+st.max:'нужен'):fmt(w.r);
+    const r=st.done.includes(i)?'✓ '+sum(w.s):w.test?'новый уровень':'отдых '+fmt(w.r);
     return `<div class="${cls}"><span class="d mono">${esc(w.d)}</span><span class="s">${s}</span><span class="r mono">${esc(r)}</span></div>`;
   }).join('');
   const w=WEEK[st.day];let T,S,I='arrow';const wtxt=st.kg!=null?' · '+kg(st):'';
@@ -467,7 +491,7 @@ function render(){
   document.querySelector('.goal').classList.toggle('won',!!won);
   const got=$('lvlGot');got.hidden=!won;got.textContent=won?`${won.d} выполнен · +${won.tot}`:'';
   $('lvlLeft').textContent=!rem?(won?`дальше уровень ${st.level+1}`:`объём закрыт · дальше уровень ${st.level+1}`):won?`ещё ${rem} до уровня ${st.level+1}`:`ещё ${rem} ${plural(rem)} до уровня ${st.level+1}`;
-  if(T){$('ctaT').textContent=T;$('ctaS').textContent=S;$('ico').innerHTML=icons[I];}
+  if(T){$('ctaT').textContent=T;$('ctaS').textContent=S;$('ico').innerHTML=icons[I];$('wkT').textContent=T;$('wkS').textContent=S;$('wkIco').innerHTML=icons[I];}
   $('val').textContent=st.val;
   const f=$('fill');
   if(st.resting){f.style.width=(100*(1-st.left/w.r))+'%';}else{f.style.transition='none';f.style.width='0';requestAnimationFrame(()=>f.style.transition='');}
@@ -533,6 +557,14 @@ function opts(){
 function openSheet(){if(st.mode==='work')return;opts();$('sheet').classList.add('open');}
 function closeSheet(){$('sheet').classList.remove('open');}
 $('exBtn').addEventListener('click',openSheet);
+function closeWeek(){$('weekSheet').classList.remove('open');}
+$('today').addEventListener('click',()=>{if(st.mode==='work')return;$('weekSheet').classList.add('open');});
+$('weekSheet').addEventListener('click',e=>{if(e.target.id==='weekSheet')closeWeek();});
+$('weekSheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeWeek();});
+$('wkCta').addEventListener('click',()=>{closeWeek();$('cta').click();});
+{const pn=$('weekSheet').querySelector('.panel');let y0=null;
+ pn.addEventListener('touchstart',e=>{y0=pn.scrollTop<=0?e.touches[0].clientY:null;},{passive:true});
+ pn.addEventListener('touchmove',e=>{if(y0!=null&&e.touches[0].clientY-y0>60){y0=null;closeWeek();}},{passive:true});}
 $('sheet').addEventListener('click',e=>{
   const wb=e.target.closest('[data-w]');
   if(wb){const x=EX[wb.dataset.id];x.kg=Math.max(0,Math.round((x.kg+x.step*Number(wb.dataset.w))*10)/10);opts();render();return;}
@@ -970,7 +1002,9 @@ function frame(now){
   obk+=((ob?1:0)-obk)*(reduce?1:Math.min(1,dt*3));
   full+=((st.needTest||ob?1:0)-full)*(reduce?1:Math.min(1,dt*3));
   const lerp=(a,b)=>a+(b-a)*full,vh=Math.min(H,innerHeight);
-  let R=lerp(Math.min((sz[0]+m*sz[1])*Math.min(1,W/390),m>.5?vh*.2:1e4),Math.min(W*.39,vh*(.22-.05*obk)))*breath,ox=W*.5,oy=lerp((sz[2]+G.low)*(1-m)+vh*.43*m,vh*(.46-.14*obk));
+  const core=$('core'),hy=core.parentElement.offsetTop+core.offsetTop,hh=core.offsetHeight;
+  const home=Math.min(W*.35,hh*.4)*(sz[0]/110),wr=Math.min((sz[0]+sz[1])*Math.min(1,W/390),vh*.2);
+  let R=lerp(home+(wr-home)*m,Math.min(W*.39,vh*(.22-.05*obk)))*breath,ox=W*.5,oy=lerp((hy+hh*.5)*(1-m)+vh*.43*m,vh*(.46-.14*obk));
   /* на экране прогресса форма встаёт крупно по центру верхней части */
   pk+=((progOn?1:0)-pk)*(reduce?1:Math.min(1,dt*3.5));
   {const u=Math.min(innerHeight,932)/844;R+=(110*Math.min(u,W/390)*breath-R)*pk;ox+=(W*.5-ox)*pk;oy+=(272*u-oy)*pk;}
